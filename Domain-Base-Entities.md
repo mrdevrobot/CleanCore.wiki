@@ -159,6 +159,37 @@ public class Session : BaseEntity&lt;Guid, Session, SessionDto&gt;
 
 <p>In conclusion, the use of generic IDs in the <code>BaseEntity</code> class offers significant advantages in terms of flexibility, type safety, and compatibility with different data stores. These benefits contribute to a more robust and adaptable domain model in a DDD architecture.</p>
 
+<h1>Understanding BaseEntityEvent in CleanCore.Domain</h1>
+<p>In the grand tapestry of software architecture, the <code>BaseEntityEvent</code> class within the CleanCore.Domain framework emerges as a pivotal thread, weaving together the fabric of domain-driven design with the robustness of event-driven architectures. This document endeavors to unravel the intricacies of <code>BaseEntityEvent</code>, presenting a narrative that is both creatively rich and professionally detailed.</p>
+
+<h2>The Prologue: BaseEntityEvent's Role</h2>
+<p>At its core, <code>BaseEntityEvent</code> serves as the foundational class for all domain events within the CleanCore.Domain framework. It is the herald of change, notifying the system of significant occurrences within the domain entities, thereby facilitating a loosely coupled and highly cohesive system design.</p>
+
+<h2>The Cast: Generic Parameters</h2>
+<p>The <code>BaseEntityEvent</code> class is not a solitary actor but rather a versatile protagonist, capable of adapting to various roles through its generic parameters:</p>
+<ul>
+    <li><code>TId</code>: Represents the type of the entity's identifier, ensuring flexibility across different identification schemes.</li>
+    <li><code>TEntity</code>: The entity type that the event pertains to, allowing for specific event handling.</li>
+    <li><code>TDto</code>: The Data Transfer Object associated with the entity, facilitating the transfer of data across system boundaries.</li>
+</ul>
+
+<h2>The Plot: Initialization and Usage</h2>
+<p>The <code>BaseEntityEvent</code> class is instantiated with a specific entity, encapsulating the event's context. This design choice ensures that each event carries with it the entity it affects, allowing event handlers to react appropriately.</p>
+<pre><code>public BaseEntityEvent(Order order)
+{
+Entity = order;
+}</code></pre>
+<p>In this snippet, an order-related event is created, encapsulating the <code>Order</code> entity within the event. This allows subscribers to the event to access the order details directly from the event instance.</p>
+
+<h2>The Climax: Integration with MediatR</h2>
+<p>Integration with the MediatR library elevates <code>BaseEntityEvent</code> to a new level of significance. By implementing the <code>INotification</code> interface, <code>BaseEntityEvent</code> becomes a conduit for notifications within the MediatR pipeline, enabling a seamless and elegant way to handle domain events.</p>
+
+<h2>The Denouement: A Symphony of Events</h2>
+<p>The true power of <code>BaseEntityEvent</code> lies in its ability to orchestrate a symphony of events, each resonating with the changes within the domain. It is a testament to the elegance of event-driven architectures, where each event contributes to the narrative of the domain, enriching the application with a dynamic and responsive design.</p>
+
+<h2>Epilogue</h2>
+<p>The journey through the realm of <code>BaseEntityEvent</code> reveals a landscape where domain-driven design and event-driven architectures converge. Through creative examples and professional discourse, we have explored the essence of <code>BaseEntityEvent</code>, uncovering its role as a cornerstone in the architecture of modern, responsive applications.</p>
+
 
 <h2>Conclusion</h2>
 
