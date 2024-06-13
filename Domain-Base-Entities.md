@@ -89,6 +89,77 @@ public void RemoveDomainEvent(BaseEntityEvent domainEvent)
 </code>
 </pre>
 
+<h2>Advantages of Using Generic IDs in BaseEntity</h2>
+
+<p>The use of generic IDs in the <code>BaseEntity&lt;TId, TEntity, TDto&gt;</code> class provides several advantages in designing and implementing domain entities in a Domain-Driven Design (DDD) architecture. This approach enhances flexibility, type safety, and compatibility across different types of data stores. Below are three examples illustrating the benefits of using generic IDs with different data types such as <code>int</code> and <code>string</code>.</p>
+
+<h3>1. Flexibility with Different ID Types</h3>
+
+<p>Using generic IDs allows for flexibility in choosing the type of the ID based on the requirements of the domain or the data store. For instance, a relational database might use an <code>int</code> as the primary key, while a document database might use a <code>string</code> (UUID) as the document ID.</p>
+
+<h4>Example with an Integer ID:</h4>
+
+<pre>
+public class User : BaseIntEntity&lt;User, UserDto&gt;
+{
+    // User-specific properties
+}
+</pre>
+
+<p>In this example, the <code>User</code> entity inherits from <code>BaseIntEntity</code>, which is a specialized version of <code>BaseEntity</code> that uses an <code>int</code> as the ID type. This is suitable for scenarios where the ID is an auto-incremented integer, commonly used in relational databases.</p>
+
+<h4>Example with a String ID:</h4>
+
+<pre>
+public class Document : BaseEntity&lt;string, Document, DocumentDto&gt;
+{
+    // Document-specific properties
+}
+</pre>
+
+<p>Here, the <code>Document</code> entity uses a <code>string</code> as the ID type, which can accommodate UUIDs or other string-based identifiers. This is particularly useful for document databases or scenarios where the ID is generated in a distributed system.</p>
+
+<h3>2. Type Safety</h3>
+
+<p>Generic IDs enforce type safety at compile time, ensuring that entities and their related operations (such as CRUD operations) use the correct type of ID. This reduces the risk of runtime errors and bugs related to ID type mismatches.</p>
+
+<h4>Example:</h4>
+
+<pre>
+public class Order : BaseIntEntity&lt;Order, OrderDto&gt;
+{
+    public void AddItem(OrderItem item)
+    {
+        // Implementation
+    }
+}
+
+public class OrderItem : BaseIntEntity&lt;OrderItem, OrderItemDto&gt;
+{
+    // OrderItem-specific properties
+}
+</pre>
+
+<p>In this example, both <code>Order</code> and <code>OrderItem</code> entities use an <code>int</code> as their ID type. The type safety provided by generic IDs ensures that operations involving these entities are consistent with their ID types.</p>
+
+<h3>3. Compatibility with Different Data Stores</h3>
+
+<p>Generic IDs make the <code>BaseEntity</code> class compatible with various data stores, each of which might have different requirements or conventions for IDs. This compatibility facilitates the use of the same domain model across different types of databases without changing the entity definitions.</p>
+
+<h4>Example with a GUID ID:</h4>
+
+<pre>
+public class Session : BaseEntity&lt;Guid, Session, SessionDto&gt;
+{
+    // Session-specific properties
+}
+</pre>
+
+<p>In this example, the <code>Session</code> entity uses a <code>Guid</code> as the ID type, which is a common choice for distributed systems or scenarios where globally unique identifiers are required. This demonstrates the adaptability of the <code>BaseEntity</code> class to different data storage requirements.</p>
+
+<p>In conclusion, the use of generic IDs in the <code>BaseEntity</code> class offers significant advantages in terms of flexibility, type safety, and compatibility with different data stores. These benefits contribute to a more robust and adaptable domain model in a DDD architecture.</p>
+
+
 <h2>Conclusion</h2>
 
 <p>The CleanCore Domain Base Entities offer a solid foundation for building applications following DDD principles. They provide common functionalities and promote consistent design practices, facilitating the development of expressive and maintainable domain models. The use of generic base classes and the merging of entities and DTOs further simplify domain entity management, making the code cleaner and less prone to errors.</p>
